@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:40px}
+    form{max-width:320px}
+    input{display:block;margin:8px 0;padding:8px;width:100%}
+    button{padding:8px 12px}
+    #result{margin-top:12px}
+  </style>
+</head>
+<body>
+  <h1>Login</h1>
+  <form id="loginForm">
+    <input id="username" name="username" placeholder="Username" autocomplete="username" />
+    <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" />
+    <button type="submit">Log in</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      try {
+        const resp = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const text = await resp.text();
+        if (resp.ok) {
+          result.textContent = 'Success: ' + text;
+          result.style.color = 'green';
+        } else {
+          result.textContent = 'Error: ' + text;
+          result.style.color = 'crimson';
+        }
+      } catch (err) {
+        result.textContent = 'Request failed';
+        result.style.color = 'crimson';
+      }
+    });
+  </script>
+</body>
+</html>
